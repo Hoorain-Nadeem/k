@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 238 241 236; --surface: 250 251 249; --ink: 18 32 43; --muted: 91 107 118; --line: 207 215 210;
+  --brand: 15 118 110; --brand-fg: 255 255 255; --amber: 190 125 0; --alert: 196 52 42;
+  color-scheme: light;
+}
+.dark {
+  --paper: 13 21 27; --surface: 21 32 41; --ink: 232 238 240; --muted: 145 162 172; --line: 42 58 70;
+  --brand: 45 190 175; --brand-fg: 6 30 28; --amber: 244 187 60; --alert: 242 108 98;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: auto; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--brand) / 0.3); }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply bg-brand text-brand-fg hover:brightness-110; }
+  .btn-ghost { @apply border border-line bg-surface text-ink hover:border-brand; }
+  .btn-danger { @apply border border-alert/40 text-alert hover:bg-alert/10; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .input { @apply w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold; }
+  .tone-ok { background: rgb(var(--brand) / .15); color: rgb(var(--brand)); }
+  .tone-warn { background: rgb(var(--amber) / .18); color: rgb(var(--amber)); }
+  .tone-danger { background: rgb(var(--alert) / .15); color: rgb(var(--alert)); }
+  .tone-info { background: rgb(var(--ink) / .08); color: rgb(var(--ink)); }
+  .tone-muted { background: rgb(var(--muted) / .15); color: rgb(var(--muted)); }
+}
+
+/* Smooth light/dark switch, applied only while toggling */
+.theme-anim, .theme-anim * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
+
+/* Critical issues are distinguishable by more than colour: a heavy edge + icon + label */
+.critical-edge { box-shadow: inset 4px 0 0 rgb(var(--alert)); }
+
+/* Print: only the label area is printed */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; margin: 0; padding: 12mm; background: white; color: black; }
+  .no-print { display: none !important; }
+  @page { margin: 8mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Landing: stacked swap (before/after states occupy the same cell) */
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+/* Reduced-motion landing shows the final state of every swap */
+.static-mode .pre { display: none !important; }
